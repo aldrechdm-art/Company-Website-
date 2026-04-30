@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aldrech — Digital Growth Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050505;
+    --white: #f5f5f0;
+    --grey: #1a1a1a;
+    --grey2: #2a2a2a;
+    --muted: #888;
+    --glow: #e8e8d8;
+    --accent: #c8ff00;
+    --accent2: #00ffcc;
+    --accent3: #ff6600;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,255,0,0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s ease;
+    background: transparent;
+  }
+  nav.scrolled {
+    background: rgba(5,5,5,0.92);
+    border-bottom-color: var(--border);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+    position: relative;
+  }
+  .logo span {
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateX(-101%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+  .nav-cta:hover { color: var(--black); }
+  .nav-cta:hover::before { transform: translateX(0); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 60px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridShift 20s linear infinite;
+  }
+  @keyframes gridShift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(80px, 80px); }
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .hero-orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,255,0,0.12), transparent 70%);
+    top: -100px; right: -100px;
+    animation-delay: 0s;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,255,204,0.08), transparent 70%);
+    bottom: -50px; left: 200px;
+    animation-delay: -4s;
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-20px) scale(1.05); }
+    66% { transform: translate(-20px, 30px) scale(0.95); }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,255,0,0.3);
+    padding: 8px 16px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 9vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+  .hero-title-line {
+    display: block;
+    opacity: 0;
+    transform: translateY(60px);
+    animation: fadeUp 1s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+  .hero-title-line:nth-child(1) { animation-delay: 0.5s; }
+  .hero-title-line:nth-child(2) { animation-delay: 0.7s; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.3); }
+  .hero-title-line:nth-child(3) { animation-delay: 0.9s; }
+  .hero-title .accent-word { color: var(--accent); }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 460px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.1s;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.3s;
+  }
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    cursor: none;
+    text-decoration: none;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary::after {
+    content: '→';
+    position: absolute;
+    right: -20px;
+    top: 50%; transform: translateY(-50%);
+    transition: right 0.3s;
+  }
+  .btn-primary:hover { padding-right: 56px; }
+  .btn-primary:hover::after { right: 18px; }
+  .btn-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+    cursor: none;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--white); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 60px;
+    right: 60px;
+    display: flex;
+    gap: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.5s;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--white);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 60px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.7s;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--muted);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    animation: scanLine 2s ease-in-out infinite;
+  }
+  @keyframes scanLine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION STYLES */
+  section { position: relative; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-tag::before {
+    content: '//';
+    color: rgba(200,255,0,0.4);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ABOUT */
+  #about {
+    padding: 140px 0;
+    background: var(--black);
+  }
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .about-text p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .about-text p strong { color: var(--white); font-weight: 600; }
+  .about-visual {
+    position: relative;
+  }
+  .about-box {
+    background: var(--grey);
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60px; height: 3px;
+    background: var(--accent);
+  }
+  .about-box-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .about-box p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .expertise-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.3s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .floating-counter {
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+  }
+  .floating-counter .num { font-size: 2.5rem; color: var(--accent); }
+  .floating-counter .label { font-family: 'DM Mono', monospace; font-size: 0.55rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+  /* SERVICES */
+  #services {
+    padding: 140px 0;
+    background: var(--grey);
+    overflow: hidden;
+  }
+  .services-header { margin-bottom: 80px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+  .service-card {
+    background: var(--grey);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,255,0,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-card:hover { background: #1f1f1f; transform: translateY(-4px); }
+  .service-card:hover .service-line { width: 100%; }
+  .service-line {
+    position: absolute;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.5s ease;
+  }
+  .service-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: rgba(200,255,0,0.4);
+    margin-bottom: 32px;
+  }
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+    filter: grayscale(1);
+    transition: filter 0.3s;
+  }
+  .service-card:hover .service-icon { filter: grayscale(0); }
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .service-arrow {
+    margin-top: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translateX(0); }
+
+  /* PORTFOLIO */
+  #portfolio {
+    padding: 140px 0;
+    background: var(--black);
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 80px;
+  }
+  .portfolio-card {
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    height: 380px;
+    background: var(--grey);
+  }
+  .portfolio-card:first-child {
+    grid-row: span 2;
+    height: auto;
+    min-height: 762px;
+  }
+  .portfolio-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .portfolio-card:hover .portfolio-bg { transform: scale(1.06); }
+  .p-bg-1 { background: linear-gradient(135deg, #0a0a0a 0%, #1a1a0a 50%, #0a1a0a 100%); }
+  .p-bg-2 { background: linear-gradient(135deg, #0a0a1a 0%, #0a1a1a 100%); }
+  .p-bg-3 { background: linear-gradient(135deg, #1a0a0a 0%, #0a0a0a 100%); }
+  .p-bg-4 { background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%); }
+  .portfolio-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    transition: opacity 0.4s;
+  }
+  .portfolio-card:hover .portfolio-pattern { opacity: 0.3; }
+  .pp-1 {
+    background-image: repeating-linear-gradient(45deg, var(--accent) 0, var(--accent) 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+  .pp-2 {
+    background-image: radial-gradient(circle, var(--accent2) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .pp-3 {
+    background-image: repeating-linear-gradient(0deg, var(--accent3) 0, var(--accent3) 1px, transparent 0, transparent 30px);
+    background-size: 30px 30px;
+  }
+  .pp-4 {
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0, rgba(255,255,255,0.2) 1px, transparent 0, transparent 40px);
+  }
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.3) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+    transform: translateY(10px);
+    transition: transform 0.4s;
+  }
+  .portfolio-card:hover .portfolio-overlay { transform: translateY(0); }
+  .p-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .p-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .p-result {
+    font-size: 0.85rem;
+    color: var(--muted);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s 0.1s;
+  }
+  .portfolio-card:hover .p-result { opacity: 1; transform: translateY(0); }
+  .p-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s 0.15s;
+    text-decoration: none;
+  }
+  .portfolio-card:hover .p-link { opacity: 1; transform: translateX(0); }
+
+  /* WHY US */
+  #why {
+    padding: 140px 0;
+    background: var(--grey);
+  }
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+  }
+  .why-left .section-title { font-size: clamp(3rem, 4.5vw, 5rem); }
+  .why-left p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 24px;
+    font-size: 0.95rem;
+  }
+  .why-visual {
+    margin-top: 60px;
+    position: relative;
+    padding: 40px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .why-metric {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .why-metric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .why-features {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .why-feature {
+    padding: 28px 32px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    cursor: none;
+    transition: all 0.3s;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .why-feature:hover { border-color: rgba(200,255,0,0.3); background: rgba(200,255,0,0.03); }
+  .why-feature-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    transition: all 0.3s;
+  }
+  .why-feature:hover .why-feature-icon { border-color: var(--accent); background: rgba(200,255,0,0.1); }
+  .why-feature-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+  .why-feature-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials {
+    padding: 140px 0;
+    background: var(--black);
+    overflow: hidden;
+  }
+  .testimonials-track-wrap { margin-top: 80px; overflow: hidden; }
+  .testimonials-track {
+    display: flex;
+    gap: 24px;
+    animation: marquee 40s linear infinite;
+    width: max-content;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .testimonial-card {
+    width: 420px;
+    flex-shrink: 0;
+    background: var(--grey);
+    border: 1px solid var(--border);
+    padding: 40px;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(200,255,0,0.3); }
+  .t-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--accent);
+    line-height: 0.8;
+    margin-bottom: 20px;
+    opacity: 0.3;
+  }
+  .t-text {
+    font-size: 0.95rem;
+    color: var(--white);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .t-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .t-avatar {
+    width: 44px; height: 44px;
+    border-radius: 0;
+    background: var(--grey2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+  }
+  .t-name { font-weight: 700; font-size: 0.9rem; }
+  .t-role { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; color: var(--muted); }
+  .t-stars { color: var(--accent); font-size: 0.8rem; margin-bottom: 4px; letter-spacing: 2px; }
+
+  /* CTA */
+  #cta {
+    padding: 160px 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(200,255,0,0.08), transparent 70%);
+  }
+  .cta-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+  .cta-inner .section-tag { justify-content: center; }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .cta-title span { color: var(--accent); }
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 52px;
+    line-height: 1.7;
+  }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* CONTACT */
+  #contact {
+    padding: 140px 0;
+    background: var(--grey);
+  }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  .contact-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+  .contact-info p { color: var(--muted); line-height: 1.8; margin-bottom: 40px; font-size: 0.95rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+  .contact-item:hover { border-color: rgba(200,255,0,0.3); }
+  .contact-item-icon {
+    font-size: 1.2rem;
+    width: 40px;
+    text-align: center;
+  }
+  .contact-item-text .label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  .contact-item-text .value { font-size: 0.9rem; color: var(--white); margin-top: 2px; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 14px 18px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    width: 100%;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(200,255,0,0.08);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-select option { background: var(--grey); }
+  .submit-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 20px;
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    cursor: none;
+    font-weight: 700;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+  }
+  .submit-btn:hover::before { width: 300px; height: 300px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 60px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 6px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-tagline { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; color: var(--muted); margin-top: 4px; }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; color: var(--muted); text-decoration: none; text-transform: uppercase; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 1px; }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%; height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent);
+    padding: 14px 0;
+    overflow: hidden;
+  }
+  .ticker-track {
+    display: flex;
+    gap: 60px;
+    animation: ticker 20s linear infinite;
+    width: max-content;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    color: var(--black);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .ticker-item::after {
+    content: '◆';
+    font-size: 0.5rem;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SUCCESS MSG */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 32px;
+    border: 1px solid rgba(200,255,0,0.4);
+    background: rgba(200,255,0,0.05);
+  }
+  .success-msg .checkmark { font-size: 2rem; margin-bottom: 12px; }
+  .success-msg p { color: var(--accent); font-family: 'DM Mono', monospace; font-size: 0.8rem; letter-spacing: 2px; }
+
+  /* MOBILE MENU */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: none;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5,5,5,0.98);
+    z-index: 400;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+  .mobile-close {
+    position: absolute;
+    top: 30px; right: 30px;
+    font-size: 2rem;
+    cursor: none;
+    background: none;
+    border: none;
+    color: var(--white);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 16px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    #hero { padding: 0 24px; }
+    .hero-title { font-size: clamp(3rem, 12vw, 6rem); }
+    .hero-stats { position: static; margin-top: 48px; justify-content: flex-start; flex-wrap: wrap; gap: 32px; }
+    .scroll-indicator { display: none; }
+    .section-inner { padding: 0 24px; }
+    .about-layout, .why-layout, .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+    .floating-counter { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-card:first-child { min-height: 380px; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    #hero { padding-top: 100px; min-height: auto; padding-bottom: 80px; }
+    footer { padding: 40px 24px; }
+    .cta-inner { padding: 0 24px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">ALDR<span>E</span>CH</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Start Project</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#portfolio" class="mobile-link">Work</a>
+  <a href="#why" class="mobile-link">Why Us</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Digital Growth Agency — Est. 2019</div>
+    <h1 class="hero-title">
+      <span class="hero-title-line">TRANSFORMING</span>
+      <span class="hero-title-line">IDEAS INTO</span>
+      <span class="hero-title-line"><span class="accent-word">DIGITAL</span> GROWTH</span>
+    </h1>
+    <p class="hero-sub">We build brands that dominate. Strategy-first, data-driven, creatively bold. Aldrech partners with startups and enterprises to unlock their digital potential.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Your Project</a>
+      <a href="#portfolio" class="btn-ghost">View Our Work</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num" data-count="150">0</span>
+      <span class="stat-label">Projects Delivered</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="98">0</span>
+      <span class="stat-label">Client Satisfaction %</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="5">0</span>
+      <span class="stat-label">Years of Mastery</span>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item">SEO STRATEGY</span>
+    <span class="ticker-item">BRAND IDENTITY</span>
+    <span class="ticker-item">SOCIAL MEDIA</span>
+    <span class="ticker-item">WEB DEVELOPMENT</span>
+    <span class="ticker-item">PPC CAMPAIGNS</span>
+    <span class="ticker-item">CONTENT STRATEGY</span>
+    <span class="ticker-item">GROWTH MARKETING</span>
+    <span class="ticker-item">DATA ANALYTICS</span>
+    <span class="ticker-item">SEO STRATEGY</span>
+    <span class="ticker-item">BRAND IDENTITY</span>
+    <span class="ticker-item">SOCIAL MEDIA</span>
+    <span class="ticker-item">WEB DEVELOPMENT</span>
+    <span class="ticker-item">PPC CAMPAIGNS</span>
+    <span class="ticker-item">CONTENT STRATEGY</span>
+    <span class="ticker-item">GROWTH MARKETING</span>
+    <span class="ticker-item">DATA ANALYTICS</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-layout">
+      <div class="about-text reveal">
+        <div class="section-tag">About Aldrech</div>
+        <h2 class="section-title">We ARE the EDGE You've BEEN MISSING</h2>
+        <p>Aldrech is a <strong>full-spectrum digital marketing agency</strong> built for ambitious businesses. We don't just run campaigns — we architect growth systems that compound over time.</p>
+        <p>Founded by a team of strategists, creatives, and technologists, we operate at the intersection of <strong>data intelligence and bold creativity</strong>. Every brand we touch gets a custom playbook built for sustainable, scalable success.</p>
+        <p>From early-stage startups to enterprise clients, we've helped over 150 businesses <strong>break through noise and dominate their market</strong> — with precision, speed, and measurable ROI.</p>
+        <div class="expertise-tags">
+          <span class="tag">Strategy</span>
+          <span class="tag">Analytics</span>
+          <span class="tag">Branding</span>
+          <span class="tag">Performance</span>
+          <span class="tag">UX/UI</span>
+          <span class="tag">Growth</span>
+          <span class="tag">Content</span>
+          <span class="tag">Automation</span>
+        </div>
+      </div>
+      <div class="about-visual reveal" style="transition-delay: 0.2s">
+        <div class="about-box">
+          <div class="about-box-title">Our Mission</div>
+          <p>To empower every brand we work with to reach its highest digital potential — through relentless innovation, transparent collaboration, and results that speak louder than promises.</p>
+          <div class="about-box-title" style="margin-top: 20px;">Our Vision</div>
+          <p>A world where every great idea gets the digital presence it deserves. We're building the agency that makes that possible — one breakthrough at a time.</p>
+        </div>
+        <div class="floating-counter">
+          <span class="num">150+</span>
+          <span class="label">Clients</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-header reveal">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">SERVICES BUILT TO SCALE</h2>
+      <p style="color:var(--muted); max-width: 500px; line-height: 1.7; font-size: 0.95rem;">Six core disciplines, one unified strategy. Every service is engineered to deliver compound growth and lasting competitive advantage.</p>
+    </div>
+  </div>
+  <div class="section-inner" style="padding: 0 60px;">
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-line"></div>
+        <div class="service-num">01</div>
+        <span class="service-icon">🔍</span>
+        <div class="service-name">Search Engine Optimisation</div>
+        <p class="service-desc">Rank higher, earn trust, grow organically. Our technical SEO, content architecture, and link strategy get you to the top and keep you there.</p>
+        <div class="service-arrow">Explore → </div>
+      </div>
+      <div class="service-card">
+        <div class="service-line"></div>
+        <div class="service-num">02</div>
+        <span class="service-icon">📱</span>
+        <div class="service-name">Social Media Marketing</div>
+        <p class="service-desc">Platforms evolve, algorithms shift — we stay ahead. Community building, viral content strategy, and paid social that converts at scale.</p>
+        <div class="service-arrow">Explore → </div>
+      </div>
+      <div class="service-card">
+        <div class="service-line"></div>
+        <div class="service-num">03</div>
+        <span class="service-icon">⚡</span>
+        <div class="service-name">Brand Identity & Design</div>
+        <p class="service-desc">Visual identity systems, messaging frameworks, and brand strategy that make your business unforgettable in a crowded marketplace.</p>
+        <div class="service-arrow">Explore → </div>
+      </div>
+      <div class="service-card">
+        <div class="service-line"></div>
+        <div class="service-num">04</div>
+        <span class="service-icon">📊</span>
+        <div class="service-name">PPC & Performance Ads</div>
+        <p class="service-desc">ROI-obsessed paid advertising across Google, Meta, LinkedIn, and more. Every rupee tracked, optimised, and scaled for maximum return.</p>
+        <div class="service-arrow">Explore → </div>
+      </div>
+      <div class="service-card">
+        <div class="service-line"></div>
+        <div class="service-num">05</div>
+        <span class="service-icon">💻</span>
+        <div class="service-name">Website Development</div>
+        <p class="service-desc">Lightning-fast, conversion-focused websites. From landing pages to full-scale platforms — built for performance, UX, and SEO from day one.</p>
+        <div class="service-arrow">Explore → </div>
+      </div>
+      <div class="service-card">
+        <div class="service-line"></div>
+        <div class="service-num">06</div>
+        <span class="service-icon">✍️</span>
+        <div class="service-name">Content Strategy</div>
+        <p class="service-desc">Content that educates, engages, and converts. From thought leadership to product storytelling — we build content ecosystems that drive authority.</p>
+        <div class="service-arrow">Explore → </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Our Work</div>
+      <h2 class="section-title">RESULTS THAT SPEAK</h2>
+      <p style="color:var(--muted); max-width: 500px; line-height: 1.7; font-size: 0.95rem; margin-top: 12px;">A selection of brands we've helped grow — each one a story of strategy, execution, and measurable impact.</p>
+    </div>
+  </div>
+  <div class="section-inner">
+    <div class="portfolio-grid reveal">
+      <div class="portfolio-card">
+        <div class="portfolio-bg p-bg-1"></div>
+        <div class="portfolio-pattern pp-1"></div>
+        <div class="portfolio-overlay">
+          <div class="p-category">Brand Identity + SEO</div>
+          <div class="p-title">NovaTech Solutions</div>
+          <p class="p-result">320% organic traffic growth in 6 months. Rebuilt brand identity from ground up — new logo, voice, and digital presence driving 4x qualified leads.</p>
+          <a href="#contact" class="p-link">View Case Study ↗</a>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="portfolio-bg p-bg-2"></div>
+        <div class="portfolio-pattern pp-2"></div>
+        <div class="portfolio-overlay">
+          <div class="p-category">Social Media + PPC</div>
+          <div class="p-title">Bloom Skincare</div>
+          <p class="p-result">From 2K to 180K followers in 12 months. ROAS of 8.4x on Meta ads with hyper-targeted creative campaigns.</p>
+          <a href="#contact" class="p-link">View Case Study ↗</a>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="portfolio-bg p-bg-3"></div>
+        <div class="portfolio-pattern pp-3"></div>
+        <div class="portfolio-overlay">
+          <div class="p-category">Web Dev + Content</div>
+          <div class="p-title">Vega Fintech</div>
+          <p class="p-result">Redesigned platform reduced bounce rate by 67%. Content hub generating 50K monthly organic visits within 8 months of launch.</p>
+          <a href="#contact" class="p-link">View Case Study ↗</a>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="portfolio-bg p-bg-4"></div>
+        <div class="portfolio-pattern pp-4"></div>
+        <div class="portfolio-overlay">
+          <div class="p-category">Full-Service Growth</div>
+          <div class="p-title">Kova Logistics</div>
+          <p class="p-result">End-to-end digital transformation. 210% revenue growth YoY attributed to integrated SEO, PPC, and brand repositioning strategy.</p>
+          <a href="#contact" class="p-link">View Case Study ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-layout">
+      <div class="why-left reveal">
+        <div class="section-tag">Why Choose Us</div>
+        <h2 class="section-title">BUILT DIFFERENT. BY DESIGN.</h2>
+        <p>Most agencies chase vanity metrics. We build revenue machines. Our edge comes from treating every client like a business partner — not a ticket number.</p>
+        <div class="why-visual reveal">
+          <div class="why-metric">97%</div>
+          <div class="why-metric-label">Client Retention Rate</div>
+          <p style="color:var(--muted); font-size: 0.85rem; line-height: 1.7;">Clients don't leave because we deliver. Every quarter, measurable growth. Every year, a stronger brand. That's the Aldrech standard.</p>
+        </div>
+      </div>
+      <div class="why-features reveal" style="transition-delay: 0.2s">
+        <div class="why-feature">
+          <div class="why-feature-icon">🎯</div>
+          <div>
+            <div class="why-feature-title">Creative Strategy First</div>
+            <p class="why-feature-desc">Every campaign starts with deep brand and audience research. No templates, no shortcuts. Custom strategy built for your specific market and goals.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon">📈</div>
+          <div>
+            <div class="why-feature-title">Analytics-Driven Decisions</div>
+            <p class="why-feature-desc">We live in data. Real-time dashboards, weekly performance reviews, and attribution modelling ensure every decision is backed by evidence.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon">⚡</div>
+          <div>
+            <div class="why-feature-title">Fast Execution, Zero Bloat</div>
+            <p class="why-feature-desc">Lean team, senior talent only. No junior hand-offs. You work directly with the people doing the work — and we move at startup speed.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon">🔗</div>
+          <div>
+            <div class="why-feature-title">Integrated Across Channels</div>
+            <p class="why-feature-desc">SEO, paid, social, content, and web all in sync. Our unified approach eliminates wasted spend and creates compounding growth effects.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon">🌐</div>
+          <div>
+            <div class="why-feature-title">Transparent Reporting</div>
+            <p class="why-feature-desc">No black boxes. Live dashboards, plain-language reporting, and monthly strategy calls keep you in the loop — always. Your growth is your business.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner reveal">
+    <div class="section-tag">Client Testimonials</div>
+    <h2 class="section-title">WHAT OUR CLIENTS SAY</h2>
+  </div>
+  <div class="testimonials-track-wrap" style="margin-top: 60px;">
+    <div class="testimonials-track" id="testimonialsTrack">
+      <!-- Set 1 -->
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">Aldrech didn't just improve our marketing — they changed how we think about our brand. In 9 months, we tripled our qualified pipeline. These people are elite.</p>
+        <div class="t-author">
+          <div class="t-avatar">RK</div>
+          <div>
+            <div class="t-name">Rahul Kapoor</div>
+            <div class="t-role">CEO, NovaTech Solutions</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">The team's ability to blend creative instinct with hard data is unlike anything I've seen. Our social presence went from zero to category-defining in under a year.</p>
+        <div class="t-author">
+          <div class="t-avatar">SA</div>
+          <div>
+            <div class="t-name">Sneha Arora</div>
+            <div class="t-role">Founder, Bloom Skincare</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">Switching to Aldrech was the best business decision we made this year. Our cost-per-lead dropped 60% and conversion rate doubled. The ROI is insane.</p>
+        <div class="t-author">
+          <div class="t-avatar">MJ</div>
+          <div>
+            <div class="t-name">Mihir Joshi</div>
+            <div class="t-role">CMO, Vega Fintech</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">What sets Aldrech apart is accountability. They own outcomes, not just outputs. Monthly numbers always go up — and they can explain exactly why. Trust fully earned.</p>
+        <div class="t-author">
+          <div class="t-avatar">PT</div>
+          <div>
+            <div class="t-name">Priya Tiwari</div>
+            <div class="t-role">Director, Kova Logistics</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">We'd worked with three agencies before Aldrech. Night and day difference. Strategic thinking, flawless execution, and genuinely invested in our success.</p>
+        <div class="t-author">
+          <div class="t-avatar">AV</div>
+          <div>
+            <div class="t-name">Aryan Verma</div>
+            <div class="t-role">Co-founder, Raze Studios</div>
+          </div>
+        </div>
+      </div>
+      <!-- Set 2 (duplicate for infinite loop) -->
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">Aldrech didn't just improve our marketing — they changed how we think about our brand. In 9 months, we tripled our qualified pipeline. These people are elite.</p>
+        <div class="t-author">
+          <div class="t-avatar">RK</div>
+          <div>
+            <div class="t-name">Rahul Kapoor</div>
+            <div class="t-role">CEO, NovaTech Solutions</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">The team's ability to blend creative instinct with hard data is unlike anything I've seen. Our social presence went from zero to category-defining in under a year.</p>
+        <div class="t-author">
+          <div class="t-avatar">SA</div>
+          <div>
+            <div class="t-name">Sneha Arora</div>
+            <div class="t-role">Founder, Bloom Skincare</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">Switching to Aldrech was the best business decision we made this year. Our cost-per-lead dropped 60% and conversion rate doubled. The ROI is insane.</p>
+        <div class="t-author">
+          <div class="t-avatar">MJ</div>
+          <div>
+            <div class="t-name">Mihir Joshi</div>
+            <div class="t-role">CMO, Vega Fintech</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">What sets Aldrech apart is accountability. They own outcomes, not just outputs. Monthly numbers always go up — and they can explain exactly why. Trust fully earned.</p>
+        <div class="t-author">
+          <div class="t-avatar">PT</div>
+          <div>
+            <div class="t-name">Priya Tiwari</div>
+            <div class="t-role">Director, Kova Logistics</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">We'd worked with three agencies before Aldrech. Night and day difference. Strategic thinking, flawless execution, and genuinely invested in our success.</p>
+        <div class="t-author">
+          <div class="t-avatar">AV</div>
+          <div>
+            <div class="t-name">Aryan Verma</div>
+            <div class="t-role">Co-founder, Raze Studios</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-inner reveal">
+    <div class="section-tag">Ready to Scale?</div>
+    <h2 class="cta-title">LET'S GROW YOUR <span>BRAND</span></h2>
+    <p class="cta-sub">Your next stage of growth starts with one conversation. Tell us your ambitions — we'll build the path to get there. No fluff, no lock-in, just results.</p>
+    <div class="cta-buttons">
+      <a href="#contact" class="btn-primary">Book a Free Strategy Call</a>
+      <a href="#portfolio" class="btn-ghost">See Our Results</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">START THE CONVERSATION</h2>
+    </div>
+    <div class="contact-layout" style="margin-top: 60px;">
+      <div class="contact-info reveal">
+        <h3>LET'S BUILD SOMETHING EXTRAORDINARY</h3>
+        <p>Fill in the form and one of our senior strategists will be in touch within 24 hours. We'll come prepared with research on your brand, your market, and a clear picture of what's possible.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <div class="label">Office</div>
+              <div class="value">Nagpur, Maharashtra, India</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <div class="label">Email</div>
+              <div class="value">hello@aldrech.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <div class="label">Phone</div>
+              <div class="value">+91 98765 43210</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div class="contact-item-text">
+              <div class="label">Response Time</div>
+              <div class="value">Within 24 hours, guaranteed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal" style="transition-delay: 0.2s" id="contactFormWrap">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="John" id="firstName">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="john@company.com" id="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company / Brand</label>
+          <input type="text" class="form-input" placeholder="Your Company Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Interested In</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select a service</option>
+            <option>SEO Strategy</option>
+            <option>Social Media Marketing</option>
+            <option>Brand Identity & Design</option>
+            <option>PPC & Performance Ads</option>
+            <option>Website Development</option>
+            <option>Content Strategy</option>
+            <option>Full-Service Growth Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell Us About Your Goals</label>
+          <textarea class="form-textarea" placeholder="What are you looking to achieve? Any challenges you're facing? Budget range? The more context, the better we can prepare..."></textarea>
+        </div>
+        <button class="submit-btn" id="submitBtn" type="button">Send Message — Let's Talk</button>
+        <div class="success-msg" id="successMsg">
+          <div class="checkmark">✓</div>
+          <p>MESSAGE RECEIVED. WE'LL BE IN TOUCH WITHIN 24 HOURS.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="#" class="footer-logo">ALDR<span>E</span>CH</a>
+      <div class="footer-tagline">Transforming Ideas Into Digital Growth</div>
+    </div>
+    <nav class="footer-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Work</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer-copy">© 2025 Aldrech. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx - 5 + 'px';
+    cursor.style.top = my - 5 + 'px';
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button, .service-card, .portfolio-card, .why-feature').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.transform = 'scale(1.8)'; cursor.style.transform = 'scale(0.5)'; });
+    el.addEventListener('mouseleave', () => { ring.style.transform = 'scale(1)'; cursor.style.transform = 'scale(1)'; });
+  });
+
+  // NAV SCROLL
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // MOBILE MENU
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // COUNT UP
+  function countUp(el, target, duration = 2000) {
+    let start = 0;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      el.textContent = Math.floor(progress * target) + (target === 98 ? '%' : target === 5 ? 'Y' : '+');
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const statsObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('[data-count]').forEach(el => {
+          countUp(el, parseInt(el.dataset.count));
+        });
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsSection = document.querySelector('.hero-stats');
+  if (statsSection) statsObserver.observe(statsSection);
+
+  // CONTACT FORM
+  document.getElementById('submitBtn').addEventListener('click', function() {
+    const fname = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname || !email) {
+      this.style.background = '#ff4444';
+      this.textContent = 'Please fill in required fields';
+      setTimeout(() => {
+        this.style.background = 'var(--accent)';
+        this.textContent = 'Send Message — Let\'s Talk';
+      }, 2000);
+      return;
+    }
+    this.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  });
+
+  // PARALLAX on hero orbs
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    document.querySelector('.hero-orb-1').style.transform = `translateY(${scrolled * 0.3}px)`;
+    document.querySelector('.hero-orb-2').style.transform = `translateY(${scrolled * 0.15}px)`;
+    document.querySelector('.hero-grid').style.transform = `translateY(${scrolled * 0.1}px)`;
+  });
+
+  // Smooth scroll for anchors
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
